@@ -1,4 +1,5 @@
-# csc649-group06-assignment-university
+# UniBot - University Information Chatbot
 
-[Title, domain, team table, how to run, architecture, dataset,
-model, limitations, GenAI use]
+CSC649 Group 06 project. A chatbot that answers common questions from university students.
+
+Work in progress. See the Issues tab and the Project board.
