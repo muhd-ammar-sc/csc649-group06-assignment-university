@@ -1,0 +1,20 @@
+# Secrets - never commit these
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Downloaded models and large files (download them in code instead)
+models/
+*.bin
+*.safetensors
+*.pt
+*.gguf
+
+# System files
+.DS_Store
+Thumbs.db
