@@ -1,0 +1,8 @@
+CONTEXT (the closest questions and answers from the university dataset):
+{context}
+
+STUDENT QUESTION:
+{question}
+
+Answer the student question using only the CONTEXT and the rules you were given.
+If the CONTEXT does not answer it, use the Sorry reply from the rules.
