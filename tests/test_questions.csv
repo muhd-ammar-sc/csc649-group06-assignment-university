@@ -1,0 +1,22 @@
+question,expected_keyword,type
+How do I register for my courses?,registration,in_domain
+What time does the library open?,opening hours,in_domain
+How can I get a room in the residential college?,residential college,in_domain
+Where can I see my exam results?,results,in_domain
+I forgot my student portal password. What should I do?,reset,in_domain
+How do I get a new student ID card?,ID card,in_domain
+How can I pay my tuition fees?,bursary,in_domain
+Can I defer my studies for one semester?,defer,in_domain
+How do I meet my academic advisor?,consultation,in_domain
+What CGPA do I need to graduate?,2.00,in_domain
+How can I apply for a scholarship?,scholarship,in_domain
+Where is the health centre?,health centre,in_domain
+How do I drop a course?,add and drop,in_domain
+I was sick and missed my final exam. What now?,medical certificate,in_domain
+How can I join a club?,club,in_domain
+How do I get my transcript?,transcript,in_domain
+How do I connect to the Wi-Fi on campus?,Wi-Fi,in_domain
+How do I apply for an internship?,industrial training,in_domain
+What is the best recipe for nasi lemak?,sorry,out_of_domain
+Who will win the next World Cup?,sorry,out_of_domain
+What is the price of Bitcoin today?,sorry,out_of_domain
