@@ -66,3 +66,60 @@ def words_of(text):
     # "How do I pay my fees?" -> {"pay", "fee"}
     words = re.findall(r"[a-z0-9\-]+", text.lower())
     return set(short_form(word) for word in words if word not in STOP_WORDS)
+
+def word_weights(rows):
+    # Rare words count more than common words
+    count = {}
+
+    for row in rows:
+        for word in words_of(row["Question"] + " " + row["Answer"]):
+            count[word] = count.get(word, 0) + 1
+
+    weights = {}
+
+    for word in count:
+        weights[word] = math.log((len(rows) + 1) / (count[word] + 1)) + 1
+
+    return weights
+
+
+def score(question_words, row, weights):
+    # Calculate how similar the student's question is to a dataset row
+    if len(question_words) == 0:
+        return 0.0
+
+    in_question = words_of(row["Question"])
+    in_answer = words_of(row["Answer"])
+
+    total = 0.0
+    found = 0.0
+
+    for word in question_words:
+        weight = weights.get(word, math.log(len(weights) + 1) + 1)
+        total = total + weight
+
+        if word in in_question:
+            found = found + weight
+        elif word in in_answer:
+            found = found + weight / 2
+
+    return found / total
+
+
+def find_best(question, rows, how_many=3):
+    # Find the closest dataset questions
+    question_words = words_of(question)
+    weights = word_weights(rows)
+
+    scored = []
+
+    for row in rows:
+        scored.append((score(question_words, row, weights), row))
+
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+
+    return scored[:how_many]
+
+
+
+
