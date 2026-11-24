@@ -119,7 +119,19 @@ def find_best(question, rows, how_many=3):
     scored.sort(key=lambda pair: pair[0], reverse=True)
 
     return scored[:how_many]
+def build_prompt(question, best_rows):
+    # Put the closest question-answer pairs into the template
+    context = ""
 
+    for row in best_rows:
+        context = context + "Q: " + row["Question"] + "\nA: " + row["Answer"] + "\n\n"
+
+    template = load_text(TEMPLATE_FILE)
+
+    return template.format(
+        context=context.strip(),
+        question=question
+    )
 
 
 
