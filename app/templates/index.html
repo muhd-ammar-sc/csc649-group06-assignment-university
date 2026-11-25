@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniBot | University Information Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">U</div>
+                <div>
+                    <h2>UniBot</h2>
+                    <p>University Assistant</p>
+                </div>
+            </div>
+
+            <button id="new-chat-btn" class="new-chat-btn">
+                + New Chat
+            </button>
+
+            <div class="sidebar-info">
+                <h3>About UniBot</h3>
+                <p>
+                    Your university information assistant.
+                    Ask questions about student services,
+                    registration and campus facilities.
+                </p>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Demo Mode Active
+            </div>
+
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <h1>University Information Chatbot</h1>
+                    <p>Your friendly campus information assistant</p>
+                </div>
+            </header>
+
+
+            <!-- Messages -->
+            <section id="chat-messages" class="chat-messages">
+
+                <div class="welcome-screen" id="welcome-screen">
+
+                    <div class="welcome-icon">🎓</div>
+
+                    <h2>Welcome to UniBot!</h2>
+
+                    <p>
+                        Hello! I'm your university information assistant.
+                        How can I help you today?
+                    </p>
+
+                    <h3>Try asking me about:</h3>
+
+                    <div class="suggestion-list">
+
+                        <button class="suggestion-btn"
+                                data-question="Where is the university library?">
+                            📚 Library information
+                        </button>
+
+                        <button class="suggestion-btn"
+                                data-question="How do I register for a semester?">
+                            📝 Course registration
+                        </button>
+
+                        <button class="suggestion-btn"
+                                data-question="How can I connect to campus Wi-Fi?">
+                            📶 Campus Wi-Fi
+                        </button>
+
+                        <button class="suggestion-btn"
+                                data-question="How do I apply for student accommodation?">
+                            🏠 Student accommodation
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Chat Input -->
+            <footer class="chat-input-container">
+
+                <form id="chat-form">
+
+                    <input
+                        type="text"
+                        id="question-input"
+                        placeholder="Ask UniBot a question..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="send-btn">
+                        Send
+                    </button>
+
+                </form>
+
+                <p class="disclaimer">
+                    UniBot may provide incomplete information.
+                    Please verify important details with your university.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"
+            defer></script>
+
+</body>
+</html>
