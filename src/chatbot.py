@@ -165,5 +165,23 @@ def ask_model(prompt):
     except Exception as error:
         print("Model not used (" + str(error)[:100] + "). Using the dataset answer.")
         return None
+def get_answer(question):
+    # The one function the interface and the tests use
+    if question.strip() == "":
+        return "Please type a question."
 
+    rows = load_dataset()
+    best = find_best(question, rows)
+
+    if len(best) == 0 or best[0][0] < MIN_SCORE:
+        return SORRY_REPLY
+
+    best_rows = [row for (row_score, row) in best]
+
+    reply = ask_model(build_prompt(question, best_rows))
+
+    if reply is None or reply == "":
+        return best_rows[0]["Answer"]
+
+    return reply
 
