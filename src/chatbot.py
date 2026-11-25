@@ -132,6 +132,38 @@ def build_prompt(question, best_rows):
         context=context.strip(),
         question=question
     )
+# ---------------- Model: Gemini API, with a safe fallback ----------------
 
+# Below this score, the question is not about the dataset
+MIN_SCORE = 0.3
+
+
+def ask_model(prompt):
+    # Returns the model's reply, or None when there is no key or the call fails
+    api_key = os.getenv("API_KEY", "")
+
+    if api_key == "" or api_key == "put-your-key-here":
+        return None
+
+    try:
+        from google import genai
+        from google.genai import types
+
+        client = genai.Client(api_key=api_key)
+
+        response = client.models.generate_content(
+            model=os.getenv("MODEL_NAME", "gemini-flash-latest"),
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=load_text(SYSTEM_PROMPT_FILE),
+                temperature=0.2,
+            ),
+        )
+
+        return response.text.strip()
+
+    except Exception as error:
+        print("Model not used (" + str(error)[:100] + "). Using the dataset answer.")
+        return None
 
 
