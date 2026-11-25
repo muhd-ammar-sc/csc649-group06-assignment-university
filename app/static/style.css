@@ -1,0 +1,385 @@
+
+/* ==========================================
+   UniBot - Complete Frontend Stylesheet
+   Frontend Developer: Puteri
+========================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f4f7fb;
+    --sidebar: #14213d;
+    --text: #1e293b;
+    --muted: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 270px;
+    min-height: 100vh;
+    background: var(--sidebar);
+    color: white;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #3b82f6;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 23px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 3px;
+}
+
+.new-chat-btn {
+    padding: 13px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.new-chat-btn:hover {
+    background: var(--primary-dark);
+}
+
+.sidebar-info {
+    margin-top: 45px;
+}
+
+.sidebar-info h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.sidebar-info p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    font-size: 12px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+.top-header {
+    background: white;
+    padding: 25px 40px;
+    border-bottom: 1px solid var(--border);
+}
+
+.top-header h1 {
+    font-size: 21px;
+    font-weight: 650;
+}
+
+.top-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* CHAT AREA */
+
+.chat-messages {
+    flex: 1;
+    padding: 35px 40px;
+    overflow-y: auto;
+    min-height: 250px;
+}
+
+.welcome-screen {
+    max-width: 650px;
+    margin: 45px auto;
+    text-align: center;
+}
+
+.welcome-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.welcome-screen h2 {
+    font-size: 30px;
+    margin-bottom: 14px;
+}
+
+.welcome-screen > p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.welcome-screen h3 {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+/* SUGGESTED QUESTIONS */
+
+.suggestion-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.suggestion-btn {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 11px;
+    text-align: left;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.suggestion-btn:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+    transform: translateY(-2px);
+}
+
+/* CHAT MESSAGE BUBBLES */
+
+.message {
+    display: block;
+    width: fit-content;
+    max-width: 75%;
+    padding: 15px 18px;
+    margin: 15px 0;
+    border-radius: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.message strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.message p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Student messages */
+
+.user-message {
+    margin-left: auto;
+    margin-right: 0;
+    background: var(--primary);
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+
+/* Chatbot messages */
+
+.bot-message {
+    margin-left: 0;
+    margin-right: auto;
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-bottom-left-radius: 3px;
+}
+
+/* CHAT INPUT */
+
+.chat-input-container {
+    background: white;
+    padding: 22px 40px;
+    border-top: 1px solid var(--border);
+}
+
+#chat-form {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    gap: 12px;
+}
+
+#question-input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+#question-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#send-btn {
+    padding: 0 28px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#send-btn:hover {
+    background: var(--primary-dark);
+}
+
+#send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.disclaimer {
+    max-width: 900px;
+    margin: 12px auto 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 190px;
+        padding: 20px 14px;
+    }
+
+    .top-header {
+        padding: 20px;
+    }
+
+    .chat-messages {
+        padding: 20px;
+    }
+
+    .chat-input-container {
+        padding: 18px;
+    }
+
+    .suggestion-list {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-screen {
+        margin: 25px auto;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 520px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px 20px;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-info {
+        display: none;
+    }
+
+    .sidebar-footer {
+        margin-top: 15px;
+    }
+
+    .welcome-screen h2 {
+        font-size: 24px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+
+    #chat-form {
+        gap: 7px;
+    }
+
+    #send-btn {
+        padding: 0 16px;
+    }
+}
