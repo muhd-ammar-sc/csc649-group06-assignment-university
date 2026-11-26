@@ -1,147 +1,399 @@
 
-# UniAssist - Frontend Development Notes
+# UniBot Frontend Developer Notes
 
-## 1. Overview
+**Project:** CSC649 Group 06  
+**Application:** UniBot - University Information Chatbot  
+**Owner:** Frontend Developer (Puteri)  
+**Technology:** Flask, HTML, CSS and JavaScript
 
-The UniAssist frontend is developed using Streamlit.
+---
 
-It provides a simple chat interface that allows
-university students to ask questions about
-academic information, university services,
-campus facilities and student support.
+## 1. Frontend Overview
 
-Frontend Developer: Puteri
-Project: CSC649 Group 06
-Domain: University Information (UiTM Shah Alam)
+The UniBot frontend provides a web-based chatbot interface
+that allows university students to ask questions about
+university services, registration and campus facilities.
+
+The frontend is developed using:
+
+- Flask - Python web application and API
+- HTML - Chat interface structure
+- CSS - Interface styling and responsive layout
+- JavaScript - Chat interactions and API communication
+
+The frontend communicates with the chatbot backend
+through a Flask API endpoint.
+
+---
 
 ## 2. Frontend File Structure
 
-The frontend implementation is located in:
+The frontend implementation is organised as follows:
 
+```text
 app/
-    streamlit_app.py
-    README.md
+│
+├── app.py
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── style.css
+│   └── script.js
+│
+├── streamlit_app.py
+│
+└── README.md
+```
 
-The main application file is streamlit_app.py.
+### File Responsibilities
 
-## 3. UI Components
+| File | Responsibility |
+|---|---|
+| app.py | Flask application, homepage and chat API |
+| templates/index.html | Main chatbot interface |
+| static/style.css | Chat layout, colours, buttons and responsive styling |
+| static/script.js | User interactions and communication with Flask API |
+| streamlit_app.py | Earlier Streamlit implementation, if retained |
 
-The initial chatbot interface contains the following:
+**Note:** The Flask application is started using
+`app.py`. The older Streamlit file is not required
+to run the current Flask interface.
 
-### 3.1 Page Header
+---
 
-Displays the UniAssist application name,
-university chatbot description and welcome message.
+## 3. User Interface Components
 
-### 3.2 Chat Message Display
+The UniBot interface contains the following components:
 
-Uses Streamlit chat_message components
-to display user messages and chatbot responses.
+### 3.1 Sidebar
 
-### 3.3 Chat Input
+The sidebar provides:
 
-Uses Streamlit chat_input to allow users
-to enter university-related questions.
+- UniBot application logo and name
+- University Assistant description
+- New Chat button
+- About UniBot information
+- Demo Mode Active indicator
 
-### 3.4 Session State
+### 3.2 Main Header
 
-Uses st.session_state to maintain conversation
-history when Streamlit reruns the application.
+Displays:
 
-The messages are stored using:
+- University Information Chatbot title
+- Short application description
 
-st.session_state.messages
+### 3.3 Welcome Section
 
-Each message contains:
-- role: user or assistant
-- content: message text
+Introduces the chatbot to new users and provides
+suggested question categories, including:
 
-### 3.5 Loading Indicator
+- Library information
+- Course registration
+- Campus Wi-Fi
+- Student accommodation
 
-Uses st.spinner to indicate that the chatbot
-is processing a question.
+### 3.4 Chat Message Area
 
-### 3.6 Error Handling
+Displays conversation messages between:
 
-Displays a friendly message when the backend
-cannot be reached or an answer cannot be generated.
+- You - questions entered by the student
+- UniBot - answers returned by the chatbot
 
-### 3.7 Clear Chat
+Messages are visually separated using different
+styles for user and chatbot responses.
 
-Provides a button to clear the current
-conversation history.
+### 3.5 Message Input
 
-## 4. Backend Integration
+Contains:
 
-The frontend follows the agreed backend interface:
+- Question input field
+- Send button
 
-get_answer(question)
+Students can enter a question and submit it
+to receive a chatbot response.
 
-The backend module is expected at:
+### 3.6 Footer
 
-src/chatbot.py
+Displays a reminder that chatbot responses
+may be incomplete and important information
+should be verified with the university.
 
-The frontend sends the user's question
-to the backend function.
+---
+
+## 4. Frontend and Backend Communication
+
+The frontend communicates with the Flask application
+using the following endpoint:
+
+**Method:** POST
+
+**Endpoint:** `/api/chat`
+
+### 4.1 Request Format
+
+The frontend sends a JSON request containing
+the student's question.
 
 Example:
 
-from src.chatbot import get_answer
+```json
+{
+  "question": "Where is the university library?"
+}
+```
 
-answer = get_answer(question)
+### 4.2 Backend Processing
 
-The backend should return a string containing
-the chatbot's response.
+The Flask application:
 
-The frontend then displays the returned
-answer in the chat interface.
+1. Receives the student's question.
+2. Validates the incoming request.
+3. Passes the question to `get_answer(question)`.
+4. Returns the chatbot response as JSON.
 
-## 5. Data Flow
+### 4.3 Successful Response
 
-1. User enters a question in the chat input.
-2. Streamlit stores the user message in session state.
-3. Frontend passes the question to get_answer(question).
-4. Backend processes the question using the university
-   dataset and LLM.
-5. Backend returns the chatbot answer.
-6. Frontend displays the answer.
-7. Both messages remain in the conversation history.
+Example:
 
-## 6. Installation
+```json
+{
+  "answer": "The university library provides study spaces, books and learning resources for students."
+}
+```
 
-Install the required Streamlit package:
+### 4.4 Error Response
 
-pip install streamlit
+If the question is empty or invalid,
+the API returns an appropriate error message.
 
-The backend dependencies should also be installed
-using the project's requirements.txt file.
+Example:
 
-## 7. Running the Frontend
+```json
+{
+  "error": "Please enter a valid question."
+}
+```
 
-From the project root directory, run:
+---
 
-streamlit run app/streamlit_app.py
+## 5. Chatbot Backend Integration
 
-Streamlit will provide a local browser URL
-for accessing the chatbot interface.
+The Flask application is designed to connect
+to the backend developed by the Backend Developer.
 
-## 8. Development Responsibilities
+The expected backend function is:
 
-Puteri - Frontend Developer:
-- Develop the chatbot user interface.
-- Implement chat message display.
-- Manage frontend session state.
-- Connect the UI to the backend interface.
-- Handle loading states and frontend errors.
-- Improve usability and presentation.
+```python
+get_answer(question)
+```
 
-## 9. Current Development Status
+The function is imported from:
 
-The initial Streamlit frontend skeleton has been
-created.
+```python
+src/chatbot.py
+```
 
-Full chatbot responses depend on the backend
-implementation of get_answer(question).
+The frontend integration uses:
 
-Further integration and testing will be performed
-when the backend is ready.
+```python
+from src.chatbot import get_answer as backend_get_answer
+```
+
+When the backend is available, the Flask application
+passes the student's question to the real chatbot.
+
+The backend is responsible for processing the question
+and returning an answer.
+
+---
+
+## 6. Demo Fallback Mode
+
+During independent frontend development,
+the backend may not yet be available on the current branch.
+
+To allow frontend development and demonstrations
+to continue, `app.py` includes a temporary function:
+
+```python
+get_demo_answer(question)
+```
+
+This function provides predefined responses
+for common university questions.
+
+Supported demonstration topics include:
+
+- University library
+- Course registration
+- Campus Wi-Fi
+- Student accommodation
+
+### Fallback Behaviour
+
+The application follows this approach:
+
+1. Attempt to import the real chatbot backend.
+2. If the chatbot module is not available,
+   use `get_demo_answer(question)`.
+3. If the real backend is available,
+   use its `get_answer(question)` function.
+4. If the real backend encounters an error,
+   return an error response rather than silently
+   switching to demo mode.
+
+**Important:** Demo responses are temporary and
+are not generated by the actual LLM.
+
+---
+
+## 7. Installation and Setup
+
+### 7.1 Prerequisites
+
+Install the following software:
+
+- Python 3.10 or newer
+- Git
+- Visual Studio Code
+
+### 7.2 Install Dependencies
+
+Open the terminal from the repository root.
+
+Run:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Ensure Flask is included in the project's
+requirements.
+
+If Flask is not installed, run:
+
+```bash
+python -m pip install flask
+```
+
+### 7.3 Run the Flask Application
+
+From the repository root, execute:
+
+```bash
+python app/app.py
+```
+
+The application will run locally at:
+
+```text
+http://127.0.0.1:5000/
+```
+
+Open the address in a web browser to access UniBot.
+
+---
+
+## 8. Testing the Frontend
+
+The following checks should be performed
+during frontend development.
+
+| Test | Expected Result |
+|---|---|
+| Open homepage | UniBot interface loads successfully |
+| Submit library question | Library response appears |
+| Submit registration question | Registration response appears |
+| Submit Wi-Fi question | Wi-Fi response appears |
+| Submit accommodation question | Accommodation response appears |
+| Submit empty question | Appropriate validation message appears |
+| Submit unsupported question | Fallback or backend response is returned |
+| Start a new chat | New conversation can be started |
+
+The frontend should also be checked for:
+
+- Correct message alignment
+- Responsive layout
+- Working Send button
+- Correct API communication
+- Appropriate error handling
+
+---
+
+## 9. Development and Integration Responsibilities
+
+### Frontend Developer - Puteri
+
+Responsible for:
+
+- Flask frontend application
+- HTML chatbot interface
+- CSS styling and responsive design
+- JavaScript chat interactions
+- API request and response handling
+- Frontend testing
+- Frontend documentation
+
+### Backend Developer - Fia
+
+Responsible for:
+
+- `src/chatbot.py`
+- LLM and Gemini API integration
+- `get_answer(question)` implementation
+- Backend error handling
+- Backend testing
+- Backend documentation
+
+### Project Leader and Domain Specialist - Ammar
+
+Responsible for:
+
+- University dataset
+- Dataset validation
+- Prompt documentation
+- Domain accuracy and relevance
+- Project progress documentation
+
+---
+
+## 10. Important Integration Notes
+
+Before final integration, confirm the following:
+
+1. The backend provides `get_answer(question)`.
+2. The function returns a plain string.
+3. The backend can be imported from `src.chatbot`.
+4. Required backend dependencies are installed.
+5. The frontend and backend work together.
+6. Demo fallback is tested when the backend is unavailable.
+7. Real backend responses are tested after integration.
+
+All integration work should be performed through
+the group's agreed feature branch and Pull Request
+workflow.
+
+Do not commit API keys, passwords or other secrets
+to GitHub.
+
+---
+
+## 11. Current Development Status
+
+| Component | Status |
+|---|---|
+| Flask application | Implemented |
+| HTML chatbot interface | Implemented |
+| CSS styling | Implemented |
+| JavaScript chat interactions | Implemented |
+| Demo fallback | Implemented |
+| Backend integration preparation | Implemented |
+| Real chatbot backend integration | Pending backend merge and testing |
+| Final integration testing | Pending |
+
+---
+
+**Document Owner:** Frontend Developer (Puteri)  
+**Project:** CSC649 Group 06 - UniBot
