@@ -184,4 +184,16 @@ def get_answer(question):
         return best_rows[0]["Answer"]
 
     return reply
+# ---------------- Try it in the terminal: python src/chatbot.py ----------------
 
+if __name__ == "__main__":
+    print("UniBot - type a question, or quit to stop")
+
+    while True:
+        question = input("You: ")
+
+        if question.strip().lower() == "quit":
+            break
+
+        print("UniBot: " + get_answer(question))
+        print()
