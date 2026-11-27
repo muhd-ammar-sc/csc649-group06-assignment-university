@@ -1,1 +1,5 @@
+
 pytest
+python-dotenv
+google-genai
+flask
