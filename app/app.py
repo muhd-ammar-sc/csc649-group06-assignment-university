@@ -1,14 +1,27 @@
 
 from flask import Flask, render_template, request, jsonify
+from pathlib import Path
+import sys
 
 app = Flask(__name__)
 
+# --------------------------------------------------
+# PROJECT PATH
+# --------------------------------------------------
 
-# Temporary demonstration responses.
-# These will be replaced by the real chatbot backend.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+
+# --------------------------------------------------
+# DEMO FALLBACK
+# --------------------------------------------------
+
 def get_demo_answer(question):
     question = question.lower().strip()
-    question = question.replace("-","").replace(" ", " ")
+    question = question.replace("-", "")
 
     if "library" in question:
         return (
@@ -44,26 +57,76 @@ def get_demo_answer(question):
         )
 
 
-# Homepage
+# --------------------------------------------------
+# BACKEND INTEGRATION
+# --------------------------------------------------
+
+def get_answer(question):
+    """
+    Use Fia's real chatbot backend when available.
+    Use demo responses only if the backend module is absent.
+    """
+
+    try:
+        from src.chatbot import get_answer as backend_get_answer
+
+    except ModuleNotFoundError as error:
+
+        if error.name not in ("src", "src.chatbot"):
+            raise
+
+        app.logger.info(
+            "Real chatbot backend unavailable. Using demo mode."
+        )
+
+        return get_demo_answer(question)
+
+    return backend_get_answer(question)
+
+
+# --------------------------------------------------
+# HOMEPAGE
+# --------------------------------------------------
+
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# Chat API
+# --------------------------------------------------
+# CHAT API
+# --------------------------------------------------
+
 @app.route("/api/chat", methods=["POST"])
 def chat():
-    data = request.get_json(silent=True) or {}
 
-    question = data.get("question", "").strip()
+    data = request.get_json(silent=True)
 
-    if not question:
+    if not isinstance(data, dict):
         return jsonify({
-            "error": "Please enter a question."
+            "error": "Invalid request. Please send a JSON object."
         }), 400
 
+    question = data.get("question", "")
+
+    if not isinstance(question, str) or not question.strip():
+        return jsonify({
+            "error": "Please enter a valid question."
+        }), 400
+
+    question = question.strip()
+
     try:
-        answer = get_demo_answer(question)
+        answer = get_answer(question)
+
+        if not isinstance(answer, str):
+            app.logger.error(
+                "Chatbot backend returned a non-string answer."
+            )
+
+            return jsonify({
+                "error": "The chatbot returned an invalid response."
+            }), 502
 
         return jsonify({
             "answer": answer
@@ -76,6 +139,10 @@ def chat():
             "error": "Sorry, something went wrong. Please try again."
         }), 500
 
+
+# --------------------------------------------------
+# APPLICATION ENTRY POINT
+# --------------------------------------------------
 
 if __name__ == "__main__":
     app.run(debug=True)
