@@ -1,17 +1,27 @@
 
 from flask import Flask, render_template, request, jsonify
+from pathlib import Path
+import sys
 
 app = Flask(__name__)
+
+# --------------------------------------------------
+# PROJECT PATH
+# --------------------------------------------------
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 
 # --------------------------------------------------
 # DEMO FALLBACK
-# Used only when the real chatbot backend is absent.
 # --------------------------------------------------
 
 def get_demo_answer(question):
     question = question.lower().strip()
-    question = question.replace("-","").replace(" ", " ")
+    question = question.replace("-", "")
 
     if "library" in question:
         return (
@@ -27,7 +37,7 @@ def get_demo_answer(question):
             "calendar for registration dates."
         )
 
-    elif "wifi" in question or "wi-fi" in question:
+    elif "wifi" in question:
         return (
             "Students should check the university IT services "
             "page for campus Wi-Fi access instructions."
@@ -54,7 +64,7 @@ def get_demo_answer(question):
 def get_answer(question):
     """
     Use Fia's real chatbot backend when available.
-    Otherwise, use the temporary demo fallback.
+    Use demo responses only if the backend module is absent.
     """
 
     try:
@@ -62,8 +72,6 @@ def get_answer(question):
 
     except ModuleNotFoundError as error:
 
-        # Fall back only if the chatbot module itself
-        # has not been added to the current branch.
         if error.name not in ("src", "src.chatbot"):
             raise
 
@@ -73,8 +81,6 @@ def get_answer(question):
 
         return get_demo_answer(question)
 
-    # If the backend exists, use it.
-    # Backend errors should not silently trigger demo mode.
     return backend_get_answer(question)
 
 
@@ -117,6 +123,7 @@ def chat():
             app.logger.error(
                 "Chatbot backend returned a non-string answer."
             )
+
             return jsonify({
                 "error": "The chatbot returned an invalid response."
             }), 502
