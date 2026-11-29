@@ -138,6 +138,7 @@ def build_prompt(question, best_rows):
 MIN_SCORE = 0.3
 
 
+
 def ask_model(prompt):
     # Returns the model's reply, or None when there is no key or the call fails
     api_key = os.getenv("API_KEY", "")
@@ -152,7 +153,7 @@ def ask_model(prompt):
         client = genai.Client(api_key=api_key)
 
         response = client.models.generate_content(
-            model=os.getenv("MODEL_NAME", "gemini-flash-latest"),
+            model=os.getenv("MODEL_NAME", "gemini-3.5-flash-lite"),
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=load_text(SYSTEM_PROMPT_FILE),
@@ -160,11 +161,12 @@ def ask_model(prompt):
             ),
         )
 
-        return response.text.strip()
+        return response.text.strip() if response.text else None
 
     except Exception as error:
         print("Model not used (" + str(error)[:100] + "). Using the dataset answer.")
         return None
+
 def get_answer(question):
     # The one function the interface and the tests use
     if question.strip() == "":
