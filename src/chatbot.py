@@ -81,6 +81,7 @@ def words_of(text):
         "subjects": "course",
         "internship": "training",
         "industrial": "training",
+        "practical": "training",
     }
 
     words = re.findall(r"[a-z0-9'-]+", text)
@@ -217,7 +218,7 @@ def get_answer(question):
 
     reply = ask_model(build_prompt(question, best_rows))
 
-    if reply is None or reply == "":
+    if reply is None or not reply.strip() or reply.strip() == SORRY_REPLY:
         return best_rows[0]["Answer"]
 
     return reply
