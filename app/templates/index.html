@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>UniBot | University Information Assistant</title>
+    <title>UniBot | UiTM Information Assistant</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
@@ -22,7 +22,7 @@
                 <div class="brand-icon">U</div>
                 <div>
                     <h2>UniBot</h2>
-                    <p>University Assistant</p>
+                    <p>UiTM Assistant</p>
                 </div>
             </div>
 
@@ -33,7 +33,7 @@
             <div class="sidebar-info">
                 <h3>About UniBot</h3>
                 <p>
-                    Your university information assistant.
+                    Your friendly UiTM information assistant.
                     Ask questions about student services,
                     registration and campus facilities.
                 </p>
@@ -51,11 +51,10 @@
 
             <header class="top-header">
                 <div>
-                    <h1>University Information Chatbot</h1>
-                    <p>Your friendly campus information assistant</p>
+                    <h1>UiTM Information Chatbot</h1>
+                    <p>Your friendly UiTM campus information assistant</p>
                 </div>
             </header>
-
 
             <!-- Messages -->
             <section id="chat-messages" class="chat-messages">
@@ -67,40 +66,22 @@
                     <h2>Welcome to UniBot!</h2>
 
                     <p>
-                        Hello! I'm your university information assistant.
+                        Hello! I'm your UiTM campus information assistant.
                         How can I help you today?
                     </p>
 
                     <h3>Try asking me about:</h3>
+<div class="suggestion-list">
+    <button class="suggestion-btn" data-question="Where is the UiTM library?">📚 UiTM library information</button>
+    <button class="suggestion-btn" data-question="How do I register for a semester at UiTM?">📝 Course registration</button>
+    <button class="suggestion-btn" data-question="How can I connect to UiTM campus Wi-Fi?">📶 Campus Wi-Fi</button>
+    <button class="suggestion-btn" data-question="How do I use my student email account?">✉️ Student email</button>
+</div>
 
-                    <div class="suggestion-list">
-
-                        <button class="suggestion-btn"
-                                data-question="Where is the university library?">
-                            📚 Library information
-                        </button>
-
-                        <button class="suggestion-btn"
-                                data-question="How do I register for a semester?">
-                            📝 Course registration
-                        </button>
-
-                        <button class="suggestion-btn"
-                                data-question="How can I connect to campus Wi-Fi?">
-                            📶 Campus Wi-Fi
-                        </button>
-
-                        <button class="suggestion-btn"
-                                data-question="How do I apply for student accommodation?">
-                            🏠 Student accommodation
-                        </button>
-
-                    </div>
 
                 </div>
 
             </section>
-
 
             <!-- Chat Input -->
             <footer class="chat-input-container">
@@ -110,7 +91,7 @@
                     <input
                         type="text"
                         id="question-input"
-                        placeholder="Ask UniBot a question..."
+                        placeholder="Ask UniBot a question about UiTM..."
                         autocomplete="off"
                         required
                     >
@@ -123,7 +104,7 @@
 
                 <p class="disclaimer">
                     UniBot may provide incomplete information.
-                    Please verify important details with your university.
+                    Please verify important details with UiTM.
                 </p>
 
             </footer>
