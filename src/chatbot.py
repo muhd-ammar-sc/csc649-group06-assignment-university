@@ -62,10 +62,41 @@ def short_form(word):
     return word
 
 
+
+
 def words_of(text):
-    # "How do I pay my fees?" -> {"pay", "fee"}
-    words = re.findall(r"[a-z0-9\-]+", text.lower())
-    return set(short_form(word) for word in words if word not in STOP_WORDS)
+    # Normalize common student expressions
+    text = text.lower()
+
+    text = re.sub(r"\bsign\s+up\b", "register", text)
+    text = re.sub(r"\bsignup\b", "register", text)
+
+    synonyms = {
+        "enrol": "register",
+        "enroll": "register",
+        "enrolling": "register",
+        "class": "course",
+        "classes": "course",
+        "subject": "course",
+        "subjects": "course",
+        "internship": "training",
+        "industrial": "training",
+    }
+
+    words = re.findall(r"[a-z0-9'-]+", text)
+
+    processed_words = []
+
+    for word in words:
+        word = short_form(word)
+        word = synonyms.get(word, word)
+
+        if word not in STOP_WORDS:
+            processed_words.append(word)
+
+    return set(processed_words)
+
+
 
 def word_weights(rows):
     # Rare words count more than common words
@@ -84,24 +115,28 @@ def word_weights(rows):
 
 
 def score(question_words, row, weights):
-    # Calculate how similar the student's question is to a dataset row
-    if len(question_words) == 0:
+    if not question_words:
         return 0.0
 
     in_question = words_of(row["Question"])
-    in_answer = words_of(row["Answer"])
 
     total = 0.0
     found = 0.0
 
+    problem_words = {"cannot", "unable", "problem", "issue", "fail"}
+    question_has_problem = bool(question_words & problem_words)
+    dataset_has_problem = bool(in_question & problem_words)
+
     for word in question_words:
         weight = weights.get(word, math.log(len(weights) + 1) + 1)
-        total = total + weight
+        total += weight
 
         if word in in_question:
-            found = found + weight
-        elif word in in_answer:
-            found = found + weight / 2
+            found += weight
+
+    # Penalize mismatched registration intent
+    if question_has_problem != dataset_has_problem:
+        found *= 0.5
 
     return found / total
 
