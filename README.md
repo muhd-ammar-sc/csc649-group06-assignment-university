@@ -111,7 +111,9 @@ python tests/run_questions.py
 ## Limitations
 
 - It only knows what is in the dataset. Questions outside the dataset get a "Sorry" reply.
-- TO FILL after validation (see docs/validation-results.md for the wrong answers).
+- Validation (docs/validation-results.md): 26 of 27 answers accurate, 27 of 27 relevant.
+- Gemini can add details that are not in the dataset. For example, it gave the library a fixed opening time, but PTAR hours differ by branch.
+- Retrieval matches words, not meaning, so a question worded very differently can get the Sorry reply (e.g. "What is my UiTM student email address?"). Malay questions are also weak.
 
 ## GenAI use
 
