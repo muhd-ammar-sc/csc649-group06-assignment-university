@@ -75,7 +75,6 @@ The sidebar provides:
 - University Assistant description
 - New Chat button
 - About UniBot information
-- Demo Mode Active indicator
 
 ### 3.2 Main Header
 
@@ -180,10 +179,9 @@ Example:
 
 ## 5. Chatbot Backend Integration
 
-The Flask application is designed to connect
-to the backend developed by the Backend Developer.
+The Flask application is integrated with the chatbot backend developed by the Backend Developer.
 
-The expected backend function is:
+The backend function is:
 
 ```python
 get_answer(question)
@@ -195,17 +193,11 @@ The function is imported from:
 src/chatbot.py
 ```
 
-The frontend integration uses:
+The Flask application passes the student's question to the real chatbot backend through this function.
 
-```python
-from src.chatbot import get_answer as backend_get_answer
-```
+The backend processes the question using the dataset retrieval and Gemini API integration and returns a response to the frontend.
 
-When the backend is available, the Flask application
-passes the student's question to the real chatbot.
-
-The backend is responsible for processing the question
-and returning an answer.
+The frontend displays the returned answer in the chat interface.
 
 ---
 
@@ -293,6 +285,17 @@ http://127.0.0.1:5000/
 ```
 
 Open the address in a web browser to access UniBot.
+
+### 7.4 Gemini API Configuration
+
+Create a local `.env` file in the project root
+using `.env.example` as a template.
+
+Add your Gemini API key:
+
+API_KEY=your-gemini-api-key
+
+Never commit the `.env` file to GitHub.
 
 ---
 
@@ -389,11 +392,11 @@ to GitHub.
 | CSS styling | Implemented |
 | JavaScript chat interactions | Implemented |
 | Demo fallback | Implemented |
-| Backend integration preparation | Implemented |
-| Real chatbot backend integration | Pending backend merge and testing |
-| Final integration testing | Pending |
-
----
+| Backend integration | Completed and merged into main |
+| Frontend-backend communication | Implemented |
+| Local Gemini API configuration | Configured individually by developers |
+| Final project testing | In progress |
+| Frontend documentation | Updated |
 
 **Document Owner:** Frontend Developer (Puteri)  
 **Project:** CSC649 Group 06 - UniBot
