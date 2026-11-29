@@ -117,5 +117,19 @@ python tests/run_questions.py
 
 ## GenAI use
 
-This project is at Tahap 3 (Kolaborasi Hibrid). TO FILL: which tools we used and for what.
-Every member can explain their own part. The FSKM GenAI declaration is completed.
+This project is at Tahap 3 (Kolaborasi Hibrid), as allowed by the CSC649 brief.
+
+| Tool | Used by | What it helped with |
+|------|---------|---------------------|
+| Claude (Anthropic) | Muhammad Ammar | Step-by-step GitHub and Codespaces guides, first drafts of the dataset answers, prompt templates, test scripts, the CI workflow, README text and the presentation slides |
+| Claude (Anthropic) | Anis | Starter code for the retrieval and Gemini API call in src/chatbot.py |
+| Claude (Anthropic) | Puteri | Starter code for the Flask app, HTML, CSS and JavaScript chat page |
+| Google Gemini API | The chatbot itself | Writes UniBot's replies from the retrieved dataset answers (this is the model, not a writing tool) |
+
+How we used it:
+
+- AI gave drafts and starter code. We reviewed, edited, tested and committed every part ourselves.
+- Every dataset answer was checked against official UiTM pages (listed in data/SOURCES.md).
+- All code runs through our own tests (32 tests, GitHub Actions) and was validated by hand
+  (docs/validation-results.md).
+- Every member can explain their own part. The FSKM GenAI declaration is completed by each member.
