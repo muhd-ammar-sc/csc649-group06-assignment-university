@@ -20,3 +20,9 @@ How do I apply for an internship?,industrial training,in_domain
 What is the best recipe for nasi lemak?,sorry,out_of_domain
 Who will win the next World Cup?,sorry,out_of_domain
 What is the price of Bitcoin today?,sorry,out_of_domain
+Where do I find my online classes and course materials?,UFUTURE,in_domain
+How do I activate my student email account?,student.uitm.edu.my,in_domain
+How do I borrow a library book?,PTAR,in_domain
+Can I park my car on campus?,sticker,in_domain
+Who do I contact for general questions about UiTM?,units.uitm.edu.my,in_domain
+How do I change to another programme?,HEA,in_domain
