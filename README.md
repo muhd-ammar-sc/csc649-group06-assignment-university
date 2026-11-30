@@ -87,7 +87,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-4. Start the app: TO FILL (command from the Frontend Developer)
+4. Start the app: http://127.0.0.1:5000/
 
 ## Tests
 
