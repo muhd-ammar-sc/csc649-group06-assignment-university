@@ -107,6 +107,10 @@ python tests/run_questions.py
 
 - Video: https://drive.google.com/file/d/1RMVNBWcPzap5VDALAxf0GSfnh6eXQ6OJ/view?usp=sharing
 - Screenshots: docs/screenshots/
+- **Presentation Slides:** [View Final UniBot Presentation](https://canva.link/y6vq1i60rc2o57b)
+
+  **Note:** This link contains our group's actual completed presentation slides. An incomplete version was accidentally attached earlier because our group had two different copies of the presentation. Please refer to this link for the correct final version.
+
 
 ## Limitations
 
